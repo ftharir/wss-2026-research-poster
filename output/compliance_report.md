@@ -112,3 +112,9 @@ not done here, as instructed.
 - `poster.tex`: removed `\small` from the two prose notes (W1 is unaffected).
 - Rebuilt `poster.pdf` and `poster_preview.png`.
 - No other design or content change.
+- Follow-up spacing fix, requested after visual review: the first contribution item
+  (block 2) and the hallucination-type boxes (block 6) sat against their title bars.
+  - Each figure's bounding box now starts lower, giving a clear margin below the bar.
+  - In block 6, the risk → safeguard rows moved down 0.2 cm, so they no longer touch
+    the type boxes.
+  - Fonts and text are unchanged; the rebuild has 0 errors and 0 warnings.

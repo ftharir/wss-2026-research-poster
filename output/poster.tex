@@ -203,7 +203,7 @@ Ali Diba\textsuperscript{1*}}
   \end{block}
 
   \begin{block}{\sn{2}What This Survey Contributes}
-    \centering\vspace{0.7ex}
+    \centering
     \begin{tikzpicture}[
         cnum/.style={circle, fill=wss, text=white, font=\large\bfseries, minimum size=1.8cm, inner sep=0pt},
         ctext/.style={anchor=west, text width=21.8cm, align=left, inner sep=0pt}]
@@ -211,6 +211,7 @@ Ali Diba\textsuperscript{1*}}
           i/0/{Task-oriented taxonomy}/{prediction vs.\ contextual diagnosis vs.\ prescription},
           ii/-2.65/{Evidence-oriented comparison}/{data, retrieval, validation, safety, deployment},
           iii/-5.3/{Conditional synthesis}/{architectural fit, failure modes, evaluation needs}}{
+        \path (0,1.75);  % top margin below the block title bar
         \node[cnum] (n) at (0,\y) {\k};
         \node[ctext] at ($(n.east)+(0.6,0)$) {\textbf{\t}\\[-0.1ex]{\small\color{black!80}\d}};
       }
@@ -352,11 +353,12 @@ Ali Diba\textsuperscript{1*}}
     \centering
     \begin{tikzpicture}[
         cat/.style={draw=wss, line width=2pt, rounded corners=8pt, fill=white, text width=7.0cm,
-                    align=center, minimum height=2.2cm, anchor=north, inner sep=5pt},
+                    align=center, minimum height=2.0cm, anchor=north, inner sep=5pt},
         rk/.style={fill=warnred!12, draw=warnred, line width=2pt, rounded corners=6pt, font=\small,
-                   text width=10.0cm, minimum height=1.35cm, align=left, anchor=west, inner xsep=8pt},
+                   text width=10.0cm, minimum height=1.3cm, align=left, anchor=west, inner xsep=8pt},
         sg/.style={fill=okgreen!12, draw=okgreen, line width=2pt, rounded corners=6pt, font=\small,
-                   text width=11.0cm, minimum height=1.35cm, align=left, anchor=west, inner xsep=8pt}]
+                   text width=11.0cm, minimum height=1.3cm, align=left, anchor=west, inner xsep=8pt}]
+      \path (0,0.5);  % top margin below the block title bar
       % taxonomy (after the paper's Fig. 4)
       \node[cat] at (3.85,0)  {\small\textbf{Factuality}\\ \footnotesize vs.\ real-world facts};
       \node[cat] at (12.1,0)  {\small\textbf{Faithfulness}\\ \footnotesize vs.\ input or context};
@@ -364,11 +366,11 @@ Ali Diba\textsuperscript{1*}}
         {\small\textbf{RAG-specific}\\ \footnotesize retrieval, grounding};
       % risk -> safeguard pairs (Sec. 6.1)
       \foreach \y/\r/\s in {
-          -3.25/{Outdated procedure}/{Curation, version control},
-          -4.85/{Wrong asset or model}/{Asset-ID metadata filtering},
-          -6.45/{Irrelevant evidence}/{Abstain when unsure [8,\,9]},
-          -8.05/{LLM ignores evidence}/{Citation verification},
-          -9.65/{Safety-critical action}/{Rules + human approval}}{
+          -3.2/{Outdated procedure}/{Curation, version control},
+          -4.7/{Wrong asset or model}/{Asset-ID metadata filtering},
+          -6.2/{Irrelevant evidence}/{Abstain when unsure [8,\,9]},
+          -7.7/{LLM ignores evidence}/{Citation verification},
+          -9.2/{Safety-critical action}/{Rules + human approval}}{
         \node[rk] (r) at (0,\y) {\r};
         \node[sg] (g) at (12.75,\y) {\s};
         \draw[-{Latex[length=12pt,width=11pt]}, line width=3pt, wss] (r.east) -- (g.west);
