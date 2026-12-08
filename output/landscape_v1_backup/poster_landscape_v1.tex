@@ -1,0 +1,331 @@
+% !TeX program = xelatex
+% !TeX root = poster.tex
+% 11th WSS Poster Session -- built on the official WSS (Gemini) LaTeX template.
+% Paper size: A1 landscape (841 x 594 mm), three columns as in the official template. Body text: \normalsize = 28.1 pt (WSS minimum 28 pt).
+
+\documentclass[final,usepdftitle=false]{beamer}
+
+% ====================
+% Packages
+% ====================
+\usepackage{amsfonts}
+\usepackage{lmodern}
+\usepackage[size=custom,width=84.1,height=59.4,scale=1.13]{beamerposter}
+\usetheme{gemini}
+\usecolortheme{ucf}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.symbols}
+
+% ====================
+% Poster-specific settings (the template .sty files are unchanged)
+% ====================
+\setbeamerfont{headline title}{size=\LARGE,series=\bfseries}
+\setbeamerfont{headline author}{size=\small}
+\setbeamerfont{headline institute}{size=\footnotesize}
+\setbeamerfont{caption}{size=\small}
+\definecolor{accent}{HTML}{FEC705}     % WSS yellow (template colour "maroon")
+\definecolor{okgreen}{RGB}{46,140,70}
+\definecolor{warnred}{RGB}{190,60,45}
+\definecolor{paleblue}{RGB}{232,241,248}
+\newcommand{\hl}[1]{\textbf{\color{wss}#1}}
+\newcommand{\blockstart}{\unskip\par}  % remove stray space at block start
+\renewcommand{\arraystretch}{1.1}
+\setlength{\parindent}{0pt}
+\setlength{\JustifyingParindent}{0pt}  % no paragraph indent inside blocks
+\setlength{\abovecaptionskip}{1ex}
+\setlength{\belowcaptionskip}{0ex}
+
+% ====================
+% Lengths: three columns as in the template, 4*sep + 3*col = paperwidth
+% ====================
+\newlength{\sepwidth}
+\newlength{\colwidth}
+\newlength{\spanwidth}
+\setlength{\sepwidth}{0.02\paperwidth}
+\setlength{\colwidth}{0.30667\paperwidth}
+\setlength{\spanwidth}{\dimexpr 2\colwidth + \sepwidth\relax}  % columns 2+3 together
+\newcommand{\separatorcolumn}{\begin{column}{\sepwidth}\end{column}}
+
+% ====================
+% Title, authors and affiliations (as given in the paper)
+% ====================
+\title{From Predictive Maintenance to Prescriptive: A Survey of\\ RAG-Driven Systems for Integrated Maintenance Decision Support}
+
+\author{%
+Razieh Bahmanyar\textsuperscript{1\dag}\enspace
+Siavash Ahmadi\textsuperscript{2\dag}\enspace
+Reza Tavakoli\textsuperscript{3,1\ddag}\enspace
+Parsa Ghofrani\textsuperscript{4\ddag}\enspace
+Sana Harighi\textsuperscript{5}\enspace
+Sepehr Kamahi\textsuperscript{6}\enspace
+Yasamin Tafakor\textsuperscript{7}\\
+Fatemeh Harirforoosh\textsuperscript{8}\enspace
+Mohammad Farid Azampour\textsuperscript{9}\enspace
+Babak Khalaj\textsuperscript{10}\enspace
+Mohammadhosein Rohban\textsuperscript{11}\enspace
+Nassir Navab\textsuperscript{9}\enspace
+Reza Rawassizadeh\textsuperscript{12}\enspace
+Ali Diba\textsuperscript{1*}}
+
+\institute{%
+\textsuperscript{1}QCRI, Hamad Bin Khalifa Univ., Qatar \quad
+\textsuperscript{2}Electronics Research Inst., Sharif Univ.\ of Technology (SUT) \quad
+\textsuperscript{3}Math.\ Sciences, SUT \quad
+\textsuperscript{4}Computer Eng., Amirkabir Univ.\ of Technology (AUT)\\
+\textsuperscript{5}DEIB, Politecnico di Milano \quad
+\textsuperscript{6}ECE, Univ.\ of Tehran \quad
+\textsuperscript{7}Computer Science, AUT \quad
+\textsuperscript{8}Computer Eng., Science and Research Univ., Tehran \quad
+\textsuperscript{9}CAMP, Technical Univ.\ of Munich\\
+\textsuperscript{10}Electrical Eng., SUT \quad
+\textsuperscript{11}Computer Eng., SUT \quad
+\textsuperscript{12}Computer Science, Metropolitan College, Boston Univ. \quad
+\textsuperscript{\dag,\ddag}Equal contribution \quad
+\textsuperscript{*}Corresponding author}
+
+\hypersetup{
+  pdftitle={From Predictive Maintenance to Prescriptive: A Survey of RAG-Driven Systems for Integrated Maintenance Decision Support},
+  pdfauthor={R. Bahmanyar, S. Ahmadi, R. Tavakoli, P. Ghofrani, S. Harighi, S. Kamahi, Y. Tafakor, F. Harirforoosh, M. F. Azampour, B. Khalaj, M. Rohban, N. Navab, R. Rawassizadeh, A. Diba},
+  pdfsubject={11th WSS Poster Session}}
+
+% ====================
+% Footer
+% ====================
+\footercontent{%
+  \href{https://wss-sharif.com}{wss-sharif.com} \hfill
+  \textbf{11th Winter Seminar Series} --- Poster Session, Sharif University of Technology \hfill
+  \href{mailto:adiba@hbku.edu.qa}{adiba@hbku.edu.qa}}
+
+% ====================
+% TikZ styles
+% ====================
+\tikzset{
+  box/.style={draw=wss2, line width=2.5pt, rounded corners=10pt, fill=white,
+              align=center, inner sep=9pt, font=\normalsize},
+  softbox/.style={box, fill=paleblue},
+  arr/.style={-{Latex[length=16pt,width=14pt]}, line width=3.5pt, draw=wss},
+  stepbadge/.style={circle, fill=accent, draw=wss, line width=2pt, font=\bfseries\small,
+                    inner sep=2pt, minimum size=1.2cm, text=wss},
+  steptext/.style={font=\small\bfseries, text=wss, anchor=west},
+  lbl/.style={font=\small, text=black!75, align=center},
+}
+
+% ====================
+% Body
+% ====================
+\begin{document}
+\addtobeamertemplate{headline}{}
+{
+  \begin{tikzpicture}[remember picture,overlay]
+    \node [anchor=north west, inner sep=1.5cm] at (current page.north west)
+      {\includegraphics[height=6.2cm]{logos/ucf_logo2.png}};
+    \node [anchor=north east, inner sep=1.5cm] at (current page.north east)
+      {\includegraphics[height=6.2cm]{logos/lab_logo.png}};
+  \end{tikzpicture}
+}
+
+\begin{frame}[t]
+\begin{columns}[t]
+\separatorcolumn
+
+% =====================================================================
+% COLUMN 1: motivation, contributions, references
+% =====================================================================
+\begin{column}{\colwidth}
+  \begin{block}{Motivation}
+    \begin{itemize}
+      \item Downtime is costly: $\approx$\,€400\,M weekly losses at
+        Volkswagen (2016).
+      \item \hl{Predictive maintenance (PdM)} forecasts \emph{when} an asset
+        may fail, not \emph{what to do}.
+      \item \hl{Prescriptive maintenance (PsM)} must recommend feasible,
+        safe actions from manuals and work history.
+      \item Standalone LLMs hallucinate, are outdated and untraceable.
+    \end{itemize}
+    \vspace{0.4ex}
+    \begin{beamercolorbox}[wd=\linewidth,sep=0.7ex]{block alerted body}
+      \textbf{Question:} when can RAG turn a predictive alert into an
+      evidence-grounded, reviewable recommendation?
+    \end{beamercolorbox}
+  \end{block}
+
+  \begin{block}{Survey Contributions}
+    \blockstart A survey (no new algorithm or system) offering:
+    \begin{enumerate}
+      \item \textbf{Task-oriented taxonomy:} prediction vs.\ contextual
+        diagnosis vs.\ prescription.
+      \item \textbf{Evidence-oriented comparison} of RAG systems: data,
+        retrieval, validation, safety, deployment.
+      \item \textbf{Conditional synthesis} of architectural fit, failure
+        modes and evaluation needs.
+    \end{enumerate}
+  \end{block}
+
+  \begin{block}{References}
+    \scriptsize\setlength{\parskip}{0ex}\blockstart
+    [1]~Lewis et al., Retrieval-augmented generation for knowledge-intensive NLP tasks, NeurIPS 2020.\par
+    [2]~Tao et al., LLM-R, arXiv:2411.04476, 2024.\par
+    [3]~Russell-Gilbert et al., RAAD-LLM, arXiv:2503.02800, 2025.\par
+    [4]~Ojima et al., Automobile failure analysis using Graph RAG, IEEE BigData 2024.\par
+    [5]~Machado, Cognitive assistant for industrial maintenance based on RAG at STMicroelectronics, UFSC thesis.\par
+    [6]~Hong et al., Predictive maintenance RAG for power plants with StyleDFS, EMNLP Industry 2024.\par
+    [7]~Pan et al., RAGLog, IEEE WFPST 2024.\par
+    [8]~Asai et al., Self-RAG, arXiv:2310.11511, 2023.\par
+    [9]~Yan et al., Corrective RAG, arXiv:2401.15884, 2024.
+  \end{block}
+\end{column}
+
+\separatorcolumn
+
+% =====================================================================
+% COLUMNS 2+3: workflow across both, then two sub-columns
+% =====================================================================
+\begin{column}{\spanwidth}
+  \begin{block}{Integrated PdM-to-PsM Decision-Support Workflow}
+    \begin{figure}
+      \centering
+      \vspace{-0.5ex}
+      \begin{tikzpicture}
+        % main row
+        \node[box, text width=5.4cm] (sensor) {\textbf{Sensor data}\\[-0.3ex]{\small vibration,\\ temperature, logs}};
+        \node[box, right=1.9cm of sensor, text width=5.8cm] (pdm) {\textbf{Predictive models}\\[-0.3ex]{\small fault classifier, RUL estimator}};
+        \node[box, right=2.8cm of pdm, text width=4.6cm] (fusion) {\textbf{Fusion layer}\\[-0.3ex]{\small numeric + text}};
+        \node[softbox, right=2.6cm of fusion, text width=4.4cm, minimum height=3.0cm] (ret) {\textbf{Retriever}};
+        \node[softbox, right=3.2cm of ret, text width=4.9cm, minimum height=3.0cm] (gen) {\textbf{Generator}\\[-0.3ex]{\small(LLM)}};
+        \node[box, fill=accent!25, right=2.4cm of gen, text width=9.4cm, align=left] (out)
+          {\textbf{Prescriptive output}\\[-0.3ex]{\small$\bullet$ maintenance steps\\ $\bullet$ required parts\\ $\bullet$ operational adjustments}};
+        % knowledge base above the retriever/generator
+        \node[box, text width=10.0cm, above=0.7cm of $(ret.north)!0.5!(gen.north)$, xshift=2.2cm] (kb)
+          {\textbf{Knowledge base:} {\small manuals, SOPs, work orders, expert rules}};
+        \begin{scope}[on background layer]
+          \node[draw=wss2, line width=3pt, dash pattern=on 14pt off 8pt, rounded corners=16pt,
+                fill=paleblue!45, fit=(ret)(gen)(kb), inner sep=0.6cm] (rag) {};
+        \end{scope}
+        \node[font=\bfseries\large, text=wss, anchor=north west] at ($(rag.north west)+(0.4,-0.5)$) {RAG};
+        % arrows
+        \draw[arr] (sensor) -- (pdm);
+        \draw[arr] (pdm) -- node[lbl, above=2pt]{RUL /} node[lbl, below=2pt]{prob.} (fusion);
+        \draw[arr] (fusion) -- (ret);
+        \draw[arr] (kb.south -| ret) -- (ret.north);
+        \draw[arr] (ret) -- node[lbl, above=2pt]{top-$k$} node[lbl, below=2pt]{context} (gen);
+        \draw[arr] (gen) -- (out);
+        \draw[arr, draw=okgreen] (out.north) |- (kb.east)
+          node[pos=0.78, lbl, above=3pt, text=okgreen!60!black]{reports};
+        % steps
+        \node[stepbadge] (s1) at ($(pdm.north west)+(0.2,0.9)$) {1};
+        \node[steptext] at (s1.east) {Trigger};
+        \node[stepbadge] at (ret.north west) {2};
+        \node[stepbadge] at (gen.north west) {3};
+        \node[stepbadge] (s4) at ($(out.north)+(0.95,0.75)$) {4};
+        \node[steptext] at (s4.east) {Feedback};
+      \end{tikzpicture}
+      \caption{Closed-loop RAG-based PdM-to-PsM decision support (after the paper's Fig.~3):
+        (1)~trigger, (2)~retrieve, (3)~generate, (4)~feedback.}
+    \end{figure}
+  \end{block}
+
+  \vspace{-4.5ex}
+  \begin{columns}[t,totalwidth=\spanwidth]
+  \begin{column}{\colwidth}
+  \begin{block}{Evidence from Representative Systems}
+
+    {\small
+    \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}X@{}}
+      \toprule
+      \textbf{System (task)} & \textbf{Reported result} (not a leaderboard) \\
+      \midrule
+      LLM-R [2]\newline{\footnotesize scheme generation} & Scheme accuracy \textbf{91.59\%} (constructed dataset) \\
+      RAAD-LLM [3]\newline{\footnotesize plastics anomalies} & Accuracy \textbf{70.7\%\,$\rightarrow$\,88.6\%} on real plant data vs.\ authors' previous model \\
+      Graph RAG [4]\newline{\footnotesize automotive failures} & Average ROUGE-F1 \textbf{+157.6\%} over the compared Graph RAG \\
+      Cognitive assistant [5]\newline{\footnotesize STMicroelectronics} & Quality \textbf{3.27/5} on 45 QA pairs; mean response \textbf{32.50\,s} \\
+      \bottomrule
+    \end{tabularx}
+    }
+
+    \centering
+    \begin{tikzpicture}
+      \foreach \i/\t/\c in {0/{Conceptual\\proposal}/black!10, 1/{Experimental\\prototype}/accent, 2/{Pilot or\\lab demo}/black!10, 3/{Field\\validation}/black!10}{
+        \node[signal, signal to=east, signal from=west, fill=\c, draw=wss, line width=2pt,
+              minimum width=6.0cm, minimum height=2.2cm, text width=4.9cm, align=center,
+              font=\small\bfseries] at (\i*5.95,0) {\t};
+      }
+      \draw[wss, line width=3pt, -{Latex[length=14pt]}] (5.95,-1.85) -- (5.95,-1.25);
+      \node[font=\small, align=center, anchor=north] at (5.95,-1.85) {all coded systems [2--7]};
+      \node[font=\small\bfseries, align=center, text=warnred, anchor=north] at (14.9,-1.5) {no field validation yet};
+    \end{tikzpicture}
+
+  \end{block}
+
+  \begin{block}{Seven-Layer Evaluation Framework}
+    \blockstart\hl{1}~Retrieval quality \quad \hl{2}~Generation quality\\
+    \hl{3}~Maintenance utility \quad \hl{4}~Operational outcomes\\
+    \hl{5}~Safety \quad \hl{6}~Human factors \quad \hl{7}~System performance
+
+    QA/ROUGE scores test \emph{one component}, not readiness.
+  \end{block}
+  \end{column}
+  \begin{column}{\sepwidth}\end{column}
+  \begin{column}{\colwidth}
+  \begin{block}{Hallucination Risk \& Safeguards}
+    \begin{figure}
+      \centering
+      \begin{tikzpicture}[
+          hd/.style={draw=wss, line width=2pt, rounded corners=8pt, font=\small\bfseries,
+                     minimum height=1.3cm, text width=7.3cm, align=center},
+          bd/.style={draw=wss, line width=2pt, rounded corners=8pt, font=\small, fill=white,
+                     text width=7.3cm, align=left, minimum height=2.4cm, anchor=north}]
+        \node[hd, fill=accent!45, text width=6.2cm]  (a) at (0,0)     {Factuality};
+        \node[hd, fill=okgreen!30, text width=8.0cm] (b) at (7.65,0)  {Faithfulness};
+        \node[hd, fill=warnred!30, text width=7.4cm] (c) at (15.95,0)  {RAG-specific};
+        \node[bd, text width=6.2cm] at ($(a.south)+(0,-0.25)$) {$\bullet$ contradiction\\ $\bullet$ fabrication};
+        \node[bd, text width=8.0cm] at ($(b.south)+(0,-0.25)$) {inconsistent with\\ instructions, context\\ or own logic};
+        \node[bd, text width=7.4cm] at ($(c.south)+(0,-0.25)$) {$\bullet$ retrieval failure\\ $\bullet$ evidence misuse\\ $\bullet$ citation errors};
+      \end{tikzpicture}
+      \caption{Hallucination types in RAG systems (after the paper's Fig.~4).}
+    \end{figure}
+    \vspace{-0.5ex}
+    Risks: outdated procedures, wrong asset, mixed evidence.
+
+    \textbf{Safeguards to build, test and audit:}\vspace{-0.6ex}
+    \begin{columns}[T]
+      \begin{column}{0.30\linewidth}
+        \begin{itemize}
+          \item Version control
+          \item Safety rules
+        \end{itemize}
+      \end{column}
+      \begin{column}{0.36\linewidth}
+        \begin{itemize}
+          \item Asset-ID filtering
+          \item Citation checks
+        \end{itemize}
+      \end{column}
+      \begin{column}{0.34\linewidth}
+        \begin{itemize}
+          \item Abstention [8,\,9]
+          \item Human approval
+        \end{itemize}
+      \end{column}
+    \end{columns}
+  \end{block}
+
+  \begin{alertblock}{Take-Home Messages}
+    \begin{itemize}
+      \item RAG can link PdM alerts to explainable PsM actions.
+      \item Value hinges on retrieval, governance and oversight.
+      \item Downtime and cost gains are \emph{anticipated}, not yet shown.
+      \item RAG is a \textbf{decision-support tool}, not an autonomous agent.
+    \end{itemize}
+  \end{alertblock}
+  \end{column}
+  \end{columns}
+\end{column}
+
+\separatorcolumn
+\end{columns}
+\end{frame}
+\end{document}

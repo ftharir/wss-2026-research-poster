@@ -1,75 +1,99 @@
-# Quality Control Report (landscape version)
+# Quality Control Report (landscape v2: redesign for storytelling and visuals)
 
-The poster was redesigned from A1 portrait into **A1 landscape with three columns**,
-matching the orientation and layout of the official WSS template. The portrait
-version is kept in `portrait_backup/`.
+The landscape poster was redesigned as a reviewer and a poster designer would approach
+it. Earlier versions are kept as backups:
 
-## 1. Event and template requirements
+- `landscape_v1_backup/`: the first landscape version (`.tex`, `.pdf`, preview)
+- `portrait_backup/`: the portrait version
+
+## 1. Assessment of the previous version (v1) and what was done
+
+| Problem in v1 | Fix in v2 |
+|---|---|
+| Nothing tells the topic in 5 seconds; it reads like a report | Full-width yellow **key-message banner** under the header: *PdM tells when → RAG can ground what to do → evidence so far is prototype-level* |
+| No visible reading order | Block titles carry **numbered discs 1–6** plus ★ for the take-home block. The story runs: gap → contributions → evaluation → workflow → evidence → risks → take-home |
+| Motivation was a plain list | Block 1 starts with a **PdM → RAG → PsM** diagram ("When will it fail?" → "What to do?"); the motivation is cut to two bullets and the research question |
+| Contributions were a plain enumerate | Three large numbered markers (i–iii), each with a bold name and a one-line scope, matching the paper's three stated contributions; plus "no new algorithm, system or experiment" |
+| Seven-layer framework was a text list | **Layered stack diagram**: 7 shaded layers, each with example metrics from §5. Yellow dots mark the layers that published studies mostly report |
+| Workflow had no human role | A **Maintainer node** (approves or overrides), with a person icon, sits after the prescription. The green feedback loop now reads "operator report updates the KB" (paper §3.3 step 4 and §3.7). Vector icons were added for sensor, knowledge base and human. A rotated label marks the RAG zone |
+| Evidence table was dense | **Four result cards** with large numbers. Each card gives the metric, the setting and the citation. A note says these are results of the *cited studies*, not comparable across cards |
+| Maturity ladder was hard to read | Four labelled steps with short definitions; the yellow step is "Experimental prototype", with "reviewed systems [2–7]" below it; a red bracket marks the **validation gap** over Pilot and Field |
+| Hallucination block was not connected to safeguards | The Fig. 4 taxonomy (three types) on top, then **five risk → safeguard pairs**, red → green, taken from §6.1 |
+| No future directions | The take-home block ends with **"Next:"**, listing the five research directions in the paper's conclusion (§9) |
+| References took a whole block | Run-in reference paragraph at the end of block 5 (same nine references, same text) |
+
+**Consistent colour meaning:** template blues = structure and prediction; pale blue =
+RAG components; WSS yellow = key results and messages; green = human oversight,
+safeguards and feedback; red = risks and gaps.
+
+## 2. Requirements
 
 | Requirement | Status |
 |---|---|
-| Size A1 landscape, 841 × 594 mm | ✅ The PDF page is **84.10 × 59.40 cm**, 1 page |
-| Three columns as in the template | ✅ Three 25.8 cm columns. The workflow figure spans columns 2 and 3 |
-| Template identity | ✅ Colours, both logos (template positions), Raleway and Lato fonts, block and footer styles kept. The `.sty` files are unchanged |
-| Body text ≥ 28 pt | ✅ `\normalsize` = 28.1 pt for all bullets, paragraphs and lists. See §4 for smaller secondary text |
-| Language / format | ✅ English, PDF with all fonts embedded (Lato, Raleway, Latin Modern Math) |
-| Submission | ❌ Not done, as instructed. Upload through the WSS dashboard yourself |
+| A1 landscape, 841 × 594 mm | ✅ PDF page is 841.0 × 594.0 mm, 1 page |
+| Three-column structure | ✅ Three 25.8 cm columns; the workflow spans columns 2–3 as before. The banner sits above all three |
+| Template identity | ✅ Colours, both logos (template positions), Raleway/Lato, block and footer styles. `.sty` files unchanged; only the block bottom spacing is overridden in the preamble (2ex → 1.1ex) |
+| Body text ≥ 28 pt | ✅ `\normalsize` = 28.1 pt for all bullets, contribution names, take-home and question. See §5 for smaller elements |
+| English, print-ready PDF | ✅ All 10 fonts embedded; all figures are vector (TikZ). The two logos are the only raster images |
+| Submission | ❌ Not done, as instructed |
 
-## 2. Content unchanged from the portrait version
-
-The block text, all numbers, the author list, the affiliations and the nine
-references are the same as in the portrait version, and were checked against
-`RAG_survey.pdf`:
+## 3. Scientific accuracy (checked against `RAG_survey.pdf`)
 
 | Poster item | Source in paper |
 |---|---|
-| ≈ €400 M weekly losses at Volkswagen (2016) | §1.1, p. 2–3 |
-| PdM predicts when, PsM prescribes what to do; LLM limitations | §1.1–1.3 |
-| Three contributions; "no new algorithm" | §1.3, p. 6–8 |
-| Workflow figure and steps 1–4 | Fig. 3 (p. 17), §3.3 |
-| LLM-R 91.59%; RAAD-LLM 70.7% → 88.6%; Graph RAG +157.6% ROUGE-F1; STMicroelectronics assistant 3.27/5, 45 QA pairs, 32.50 s | Table 4, p. 24 |
-| Four evidence levels; no field validation in the coded systems | §4, §5.3, §6.5 |
-| Hallucination types; failure modes and safeguards | §6.1–6.2, Fig. 4 |
-| Seven evaluation layers | §5.3, p. 30 |
-| Take-home messages | §6.5, §9 |
+| ≈ €400 M/week at Volkswagen (2016) | §1.1, p. 2–3 ("weekly losses of approximately 400 million euros") |
+| Three contributions; "no methodological or system-level innovation" | §1.3 |
+| Workflow steps 1–4 and the feedback loop | Fig. 3, §3.3 |
+| Maintainer approves/overrides safety-critical actions | §3.4, §3.7 |
+| 91.59%; 70.7% → 88.6%; +157.6% ROUGE-F1; 3.27/5, 32.50 s, 45 QA pairs | Table 4 |
+| Four evidence levels and their definitions | §4 (Table 3 notes), §5, §6.5 |
+| Reviewed systems [2–7] at "experimental prototype"; field validation not reported | Table 3/4 status columns, §6.5 |
+| Seven layers and example metrics | §5 (p. 30) |
+| "Most studies report task accuracy / answer quality" (yellow dots on layers 2–3) | §5: "most report task-specific accuracy, answer-quality scores…" |
+| Hallucination types: factuality, faithfulness, RAG-specific | §6.1, Fig. 4 |
+| Risk → safeguard pairs: outdated procedure → curation and version control; wrong asset → asset-ID metadata filtering; irrelevant evidence → abstention (Self-RAG, CRAG [8, 9]); LLM ignores evidence → citation verification; safety-critical action → rule layer and human approval | §6.1 (risk list and safeguard list) |
+| Take-home: value depends on retrieval, governance, verification, oversight; gains anticipated | §6.5, §9 |
+| "Next:" field validation, robust evaluation, knowledge updating, causal reasoning, human–AI collaboration | §9 |
 
-Two things changed besides the layout:
+Nothing new was added: no new data, results or claims. Every number is shown as a
+result of the cited study, not of the survey authors.
 
-- The Fig. 1 caption was shortened to one line: "redrawn from" became "after", and
-  step 4 now reads "(4) feedback". The figure itself still shows the reports arrow
-  going back to the knowledge base.
-- Only drawing parameters inside the figures changed (box widths and spacing), so
-  that the evidence ladder and the hallucination boxes fit the narrower columns.
+The **risk → safeguard pairing** is an editorial summary. The paper gives the risk
+list and the safeguard list separately. It links some of them explicitly, such as
+metadata filtering, which prevents "cross-model and cross-asset failures", and version
+tags for the current revision. Other pairings are close readings of the text.
 
-## 3. Visual checks (PDF rendered to PNG and inspected)
+## 4. Visual QA (PDF rendered to PNG at 40–150 dpi, overall view and zoomed crops)
 
-- ✅ No content overflows the page: the final log has no `Overfull \vbox`.
-- ✅ One `Overfull \hbox` of 0.67 pt (about 0.02 mm) remains; it is not visible. One `Underfull \hbox` also remains, with no visible effect.
-- ✅ No overlapping elements or clipped text. The dashed RAG box was moved clear of the workflow title bar, and the "Prescriptive output" text no longer hyphenates.
-- ✅ The three columns end at almost the same height, so the poster is visually balanced.
-- ✅ All figures are vector (TikZ). The only raster images are the two template logos (about 200 dpi at print size).
-- ✅ Both figures have numbered captions. No template placeholder text remains.
-- ℹ️ The gap between the Fig. 1 caption and the lower block titles is tight (about 0.4 cm) but clear.
+- ✅ No overlaps and no clipped text. Several were fixed during iteration: card text
+  running into the next card, hallucination-type boxes covering the first risk row,
+  wrapped labels, and the RAG label overlapping the knowledge base box.
+- ✅ The columns end at nearly the same height (about 55–56 cm out of 56.7 cm usable).
+- ⚠️ The log reports one `Overfull \vbox` of 7.7 pt (2.7 mm) for the frame. The render
+  shows no clipping: every block ends above the footer.
+- ✅ v1 → v2: less running text, more structure (cards, stack, pairs), a clear 5-second
+  message and a numbered reading path. The content now covers limitations and future
+  directions.
 
-## 4. Text smaller than 28 pt (secondary elements only)
+## 5. Text smaller than 28 pt (secondary and figure text)
 
 | Element | Size |
 |---|---|
-| Title / block titles | 48.6 pt / 33.7 pt |
-| Author names | 23.4 pt |
-| Affiliations, table task labels | 19.5 pt |
-| Captions, table cells, figure labels | 23.4 pt |
-| References | 16.3 pt |
+| Title / banner / block titles | 48.4 / 33.6 / 33.6 pt |
+| Large numbers in the cards | 40.3 pt |
+| Figure labels, card metrics, notes, caption, contribution scope lines, author names | 23.4 pt |
+| Seven-layer metric examples, ladder definitions, card settings, affiliations | 19.5 pt |
+| References | 16.2 pt |
+| Superscripts | 13.6 pt |
 
-## 5. Items that need your confirmation
+There is more text at 19.5–23.4 pt than in v1, because more content now sits inside
+diagrams. If the organisers apply the 28 pt rule to figure labels as well, this needs
+attention.
 
-1. **Your name:** the paper spells it *Fatemeh Harirforoosh*, and the poster follows
-   the paper.
-2. **Footer email:** the corresponding author's address (adiba@hbku.edu.qa) is used.
-3. **Affiliations** are shortened (e.g., "SUT", "AUT", "QCRI").
-4. **Column gutters** are 2% of the page width instead of the template's 2.5%. This
-   was needed to fit all content at 28 pt.
-5. **Evidence ladder:** all coded systems are placed at the "experimental prototype"
-   level.
-6. **Reference inconsistency in the paper:** RAGLog appears twice ([99] and [100])
-   with different pages and authors.
+## 6. Items that need your confirmation
+
+1. **Text size inside figures:** is 19.5–23.4 pt acceptable for figure labels and notes? (See §5.)
+2. **Risk → safeguard pairs:** an editorial summary of §6.1, not a table from the paper.
+3. **Maintainer node** in the workflow: it is taken from §3.7 and is not in the paper's Fig. 3. The caption says so.
+4. **Banner wording** "evidence so far is prototype-level": a summary of §6.5.
+5. Still open from before: the spelling *Harirforoosh* (as in the paper), the footer email, the shortened affiliations, 2% gutters, and the RAGLog duplicate in the paper's reference list.
