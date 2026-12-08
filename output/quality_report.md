@@ -69,8 +69,15 @@ tags for the current revision. Other pairings are close readings of the text.
   running into the next card, hallucination-type boxes covering the first risk row,
   wrapped labels, and the RAG label overlapping the knowledge base box.
 - ✅ The columns end at nearly the same height (about 55–56 cm out of 56.7 cm usable).
-- ⚠️ The log reports one `Overfull \vbox` of 7.7 pt (2.7 mm) for the frame. The render
-  shows no clipping: every block ends above the footer.
+- ✅ **Clean build:** two XeLaTeX passes finish with 0 errors and **no warnings at all**:
+  no `Overfull`/`Underfull` `\hbox`/`\vbox` and no LaTeX or package warnings.
+  The previous 7.7 pt (2.7 mm) `Overfull \vbox` was removed by changing only spacing
+  around the key-message banner:
+  - the banner's inner vertical padding went from 0.45 to 0.38 cm;
+  - the banner moved up into the empty strip at the bottom of the header;
+  - the space below it is now -2.3ex.
+  No font size, text or figure was changed. The banner keeps a visible gap from both
+  the affiliations and the block titles.
 - ✅ v1 → v2: less running text, more structure (cards, stack, pairs), a clear 5-second
   message and a numbered reading path. The content now covers limitations and future
   directions.
@@ -87,12 +94,40 @@ tags for the current revision. Other pairings are close readings of the text.
 | Superscripts | 13.6 pt |
 
 There is more text at 19.5–23.4 pt than in v1, because more content now sits inside
-diagrams. If the organisers apply the 28 pt rule to figure labels as well, this needs
-attention.
+diagrams.
+
+### Does the 28 pt rule cover figures, tables and captions? (official text checked)
+
+Source: https://wss-sharif.com/poster-session, read on 2026-12-08. The only font rule
+on the page, verbatim:
+
+> "Use legible fonts and body text of at least 28 pt."
+
+The page also says: "Keep the design clear and readable so visitors can understand
+your work quickly…". The judging criterion "Poster quality" is "the design,
+readability, and informativeness of the poster".
+
+- The page does **not** mention figures, tables, captions, labels or references.
+- It does **not** define "body text".
+- The official LaTeX template contains no font-size rule either.
+
+**Conclusion: this is ambiguous.**
+
+- In the usual reading, "body text" means running text: paragraphs and bullets. Under
+  that reading the poster complies, because all running text is 28.0–28.1 pt.
+- Under a strict reading, these elements would fall short:
+  - figure labels, captions and notes (23.4 pt);
+  - metric examples and maturity definitions (19.5 pt);
+  - references (16.2 pt).
+
+If certainty is needed, ask the organisers (Telegram @wss_info) whether captions,
+figure labels and references count as "body text".
+
+(Side note: the page says A1 is "594 × 841 mm" and does not state an orientation.)
 
 ## 6. Items that need your confirmation
 
-1. **Text size inside figures:** is 19.5–23.4 pt acceptable for figure labels and notes? (See §5.)
+1. **Text size inside figures:** the official rule does not say whether figure labels, captions and references must be 28 pt (see §5). If unsure, confirm with the organisers.
 2. **Risk → safeguard pairs:** an editorial summary of §6.1, not a table from the paper.
 3. **Maintainer node** in the workflow: it is taken from §3.7 and is not in the paper's Fig. 3. The caption says so.
 4. **Banner wording** "evidence so far is prototype-level": a summary of §6.5.
