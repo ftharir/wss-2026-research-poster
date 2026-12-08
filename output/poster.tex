@@ -1,7 +1,7 @@
 % !TeX program = xelatex
 % !TeX root = poster.tex
 % 11th WSS Poster Session -- built on the official WSS (Gemini) LaTeX template.
-% Paper size: A1 portrait (594 x 841 mm). Body text: \normalsize = 28.1 pt (WSS minimum 28 pt).
+% Paper size: A1 landscape (841 x 594 mm), three columns as in the official template. Body text: \normalsize = 28.1 pt (WSS minimum 28 pt).
 
 \documentclass[final,usepdftitle=false]{beamer}
 
@@ -10,7 +10,7 @@
 % ====================
 \usepackage{amsfonts}
 \usepackage{lmodern}
-\usepackage[size=custom,width=59.4,height=84.1,scale=1.13]{beamerposter}
+\usepackage[size=custom,width=84.1,height=59.4,scale=1.13]{beamerposter}
 \usetheme{gemini}
 \usecolortheme{ucf}
 \usepackage{graphicx}
@@ -40,20 +40,20 @@
 \setlength{\belowcaptionskip}{0ex}
 
 % ====================
-% Lengths: two columns, 3*sep + 2*col = paperwidth
+% Lengths: three columns as in the template, 4*sep + 3*col = paperwidth
 % ====================
 \newlength{\sepwidth}
 \newlength{\colwidth}
-\newlength{\fullwidth}
-\setlength{\sepwidth}{0.03\paperwidth}
-\setlength{\colwidth}{0.455\paperwidth}
-\setlength{\fullwidth}{0.94\paperwidth}
+\newlength{\spanwidth}
+\setlength{\sepwidth}{0.02\paperwidth}
+\setlength{\colwidth}{0.30667\paperwidth}
+\setlength{\spanwidth}{\dimexpr 2\colwidth + \sepwidth\relax}  % columns 2+3 together
 \newcommand{\separatorcolumn}{\begin{column}{\sepwidth}\end{column}}
 
 % ====================
 % Title, authors and affiliations (as given in the paper)
 % ====================
-\title{From Predictive Maintenance to Prescriptive:\\ A Survey of RAG-Driven Systems for\\ Integrated Maintenance Decision Support}
+\title{From Predictive Maintenance to Prescriptive: A Survey of\\ RAG-Driven Systems for Integrated Maintenance Decision Support}
 
 \author{%
 Razieh Bahmanyar\textsuperscript{1\dag}\enspace
@@ -129,12 +129,12 @@ Ali Diba\textsuperscript{1*}}
 }
 
 \begin{frame}[t]
-
-% =====================================================================
-% ROW 1: motivation | contributions
-% =====================================================================
 \begin{columns}[t]
 \separatorcolumn
+
+% =====================================================================
+% COLUMN 1: motivation, contributions, references
+% =====================================================================
 \begin{column}{\colwidth}
   \begin{block}{Motivation}
     \begin{itemize}
@@ -152,9 +152,7 @@ Ali Diba\textsuperscript{1*}}
       evidence-grounded, reviewable recommendation?
     \end{beamercolorbox}
   \end{block}
-\end{column}
-\separatorcolumn
-\begin{column}{\colwidth}
+
   \begin{block}{Survey Contributions}
     \blockstart A survey (no new algorithm or system) offering:
     \begin{enumerate}
@@ -166,30 +164,42 @@ Ali Diba\textsuperscript{1*}}
         modes and evaluation needs.
     \end{enumerate}
   \end{block}
+
+  \begin{block}{References}
+    \scriptsize\setlength{\parskip}{0ex}\blockstart
+    [1]~Lewis et al., Retrieval-augmented generation for knowledge-intensive NLP tasks, NeurIPS 2020.\par
+    [2]~Tao et al., LLM-R, arXiv:2411.04476, 2024.\par
+    [3]~Russell-Gilbert et al., RAAD-LLM, arXiv:2503.02800, 2025.\par
+    [4]~Ojima et al., Automobile failure analysis using Graph RAG, IEEE BigData 2024.\par
+    [5]~Machado, Cognitive assistant for industrial maintenance based on RAG at STMicroelectronics, UFSC thesis.\par
+    [6]~Hong et al., Predictive maintenance RAG for power plants with StyleDFS, EMNLP Industry 2024.\par
+    [7]~Pan et al., RAGLog, IEEE WFPST 2024.\par
+    [8]~Asai et al., Self-RAG, arXiv:2310.11511, 2023.\par
+    [9]~Yan et al., Corrective RAG, arXiv:2401.15884, 2024.
+  \end{block}
 \end{column}
+
 \separatorcolumn
-\end{columns}
 
 % =====================================================================
-% FULL WIDTH: workflow
+% COLUMNS 2+3: workflow across both, then two sub-columns
 % =====================================================================
-\begin{columns}[t]
-\separatorcolumn
-\begin{column}{\fullwidth}
+\begin{column}{\spanwidth}
   \begin{block}{Integrated PdM-to-PsM Decision-Support Workflow}
     \begin{figure}
       \centering
+      \vspace{-0.5ex}
       \begin{tikzpicture}
         % main row
         \node[box, text width=5.4cm] (sensor) {\textbf{Sensor data}\\[-0.3ex]{\small vibration,\\ temperature, logs}};
-        \node[box, right=2.4cm of sensor, text width=5.8cm] (pdm) {\textbf{Predictive models}\\[-0.3ex]{\small fault classifier, RUL estimator}};
-        \node[box, right=3.2cm of pdm, text width=4.6cm] (fusion) {\textbf{Fusion layer}\\[-0.3ex]{\small numeric + text}};
-        \node[softbox, right=3.0cm of fusion, text width=4.4cm, minimum height=3.0cm] (ret) {\textbf{Retriever}};
-        \node[softbox, right=3.4cm of ret, text width=4.9cm, minimum height=3.0cm] (gen) {\textbf{Generator}\\[-0.3ex]{\small(LLM)}};
-        \node[box, fill=accent!25, right=3.0cm of gen, text width=9.6cm, align=left] (out)
+        \node[box, right=1.9cm of sensor, text width=5.8cm] (pdm) {\textbf{Predictive models}\\[-0.3ex]{\small fault classifier, RUL estimator}};
+        \node[box, right=2.8cm of pdm, text width=4.6cm] (fusion) {\textbf{Fusion layer}\\[-0.3ex]{\small numeric + text}};
+        \node[softbox, right=2.6cm of fusion, text width=4.4cm, minimum height=3.0cm] (ret) {\textbf{Retriever}};
+        \node[softbox, right=3.2cm of ret, text width=4.9cm, minimum height=3.0cm] (gen) {\textbf{Generator}\\[-0.3ex]{\small(LLM)}};
+        \node[box, fill=accent!25, right=2.4cm of gen, text width=9.4cm, align=left] (out)
           {\textbf{Prescriptive output}\\[-0.3ex]{\small$\bullet$ maintenance steps\\ $\bullet$ required parts\\ $\bullet$ operational adjustments}};
         % knowledge base above the retriever/generator
-        \node[box, text width=10.0cm, above=1.5cm of $(ret.north)!0.5!(gen.north)$, xshift=2.2cm] (kb)
+        \node[box, text width=10.0cm, above=0.7cm of $(ret.north)!0.5!(gen.north)$, xshift=2.2cm] (kb)
           {\textbf{Knowledge base:} {\small manuals, SOPs, work orders, expert rules}};
         \begin{scope}[on background layer]
           \node[draw=wss2, line width=3pt, dash pattern=on 14pt off 8pt, rounded corners=16pt,
@@ -213,20 +223,14 @@ Ali Diba\textsuperscript{1*}}
         \node[stepbadge] (s4) at ($(out.north)+(0.95,0.75)$) {4};
         \node[steptext] at (s4.east) {Feedback};
       \end{tikzpicture}
-      \caption{Closed-loop RAG-based PdM-to-PsM decision support (redrawn from the paper's Fig.~3):
-        (1)~trigger, (2)~retrieve, (3)~generate, (4)~operator reports update the knowledge base.}
+      \caption{Closed-loop RAG-based PdM-to-PsM decision support (after the paper's Fig.~3):
+        (1)~trigger, (2)~retrieve, (3)~generate, (4)~feedback.}
     \end{figure}
   \end{block}
-\end{column}
-\separatorcolumn
-\end{columns}
 
-% =====================================================================
-% LOWER PART: evidence + evaluation | hallucinations + take-home
-% =====================================================================
-\begin{columns}[t]
-\separatorcolumn
-\begin{column}{\colwidth}
+  \vspace{-4.5ex}
+  \begin{columns}[t,totalwidth=\spanwidth]
+  \begin{column}{\colwidth}
   \begin{block}{Evidence from Representative Systems}
 
     {\small
@@ -242,17 +246,16 @@ Ali Diba\textsuperscript{1*}}
     \end{tabularx}
     }
 
-    \vspace{0.8ex}
     \centering
     \begin{tikzpicture}
       \foreach \i/\t/\c in {0/{Conceptual\\proposal}/black!10, 1/{Experimental\\prototype}/accent, 2/{Pilot or\\lab demo}/black!10, 3/{Field\\validation}/black!10}{
         \node[signal, signal to=east, signal from=west, fill=\c, draw=wss, line width=2pt,
-              minimum width=6.3cm, minimum height=2.4cm, text width=4.9cm, align=center,
-              font=\small\bfseries] at (\i*6.3,0) {\t};
+              minimum width=6.0cm, minimum height=2.2cm, text width=4.9cm, align=center,
+              font=\small\bfseries] at (\i*5.95,0) {\t};
       }
-      \draw[wss, line width=3pt, -{Latex[length=14pt]}] (6.3,-2.1) -- (6.3,-1.35);
-      \node[font=\small, align=center, anchor=north] at (6.3,-2.1) {all coded systems [2--7]};
-      \node[font=\small\bfseries, align=center, text=warnred, anchor=north] at (15.75,-1.7) {no field validation yet};
+      \draw[wss, line width=3pt, -{Latex[length=14pt]}] (5.95,-1.85) -- (5.95,-1.25);
+      \node[font=\small, align=center, anchor=north] at (5.95,-1.85) {all coded systems [2--7]};
+      \node[font=\small\bfseries, align=center, text=warnred, anchor=north] at (14.9,-1.5) {no field validation yet};
     \end{tikzpicture}
 
   \end{block}
@@ -264,23 +267,23 @@ Ali Diba\textsuperscript{1*}}
 
     QA/ROUGE scores test \emph{one component}, not readiness.
   \end{block}
-\end{column}
-\separatorcolumn
-\begin{column}{\colwidth}
+  \end{column}
+  \begin{column}{\sepwidth}\end{column}
+  \begin{column}{\colwidth}
   \begin{block}{Hallucination Risk \& Safeguards}
     \begin{figure}
       \centering
       \begin{tikzpicture}[
           hd/.style={draw=wss, line width=2pt, rounded corners=8pt, font=\small\bfseries,
-                     minimum height=1.3cm, text width=7.6cm, align=center},
+                     minimum height=1.3cm, text width=7.3cm, align=center},
           bd/.style={draw=wss, line width=2pt, rounded corners=8pt, font=\small, fill=white,
-                     text width=7.6cm, align=left, minimum height=2.4cm, anchor=north}]
-        \node[hd, fill=accent!45]  (a) at (0,0)     {Factuality};
-        \node[hd, fill=okgreen!30] (b) at (8.45,0)  {Faithfulness};
-        \node[hd, fill=warnred!30] (c) at (16.9,0)  {RAG-specific};
-        \node[bd] at ($(a.south)+(0,-0.25)$) {$\bullet$ contradiction\\ $\bullet$ fabrication};
-        \node[bd] at ($(b.south)+(0,-0.25)$) {inconsistent with\\ instructions, context\\ or own logic};
-        \node[bd] at ($(c.south)+(0,-0.25)$) {$\bullet$ retrieval failure\\ $\bullet$ evidence misuse\\ $\bullet$ citation errors};
+                     text width=7.3cm, align=left, minimum height=2.4cm, anchor=north}]
+        \node[hd, fill=accent!45, text width=6.2cm]  (a) at (0,0)     {Factuality};
+        \node[hd, fill=okgreen!30, text width=8.0cm] (b) at (7.65,0)  {Faithfulness};
+        \node[hd, fill=warnred!30, text width=7.4cm] (c) at (15.95,0)  {RAG-specific};
+        \node[bd, text width=6.2cm] at ($(a.south)+(0,-0.25)$) {$\bullet$ contradiction\\ $\bullet$ fabrication};
+        \node[bd, text width=8.0cm] at ($(b.south)+(0,-0.25)$) {inconsistent with\\ instructions, context\\ or own logic};
+        \node[bd, text width=7.4cm] at ($(c.south)+(0,-0.25)$) {$\bullet$ retrieval failure\\ $\bullet$ evidence misuse\\ $\bullet$ citation errors};
       \end{tikzpicture}
       \caption{Hallucination types in RAG systems (after the paper's Fig.~4).}
     \end{figure}
@@ -318,30 +321,11 @@ Ali Diba\textsuperscript{1*}}
       \item RAG is a \textbf{decision-support tool}, not an autonomous agent.
     \end{itemize}
   \end{alertblock}
+  \end{column}
+  \end{columns}
 \end{column}
+
 \separatorcolumn
 \end{columns}
-
-% =====================================================================
-% REFERENCES (full width)
-% =====================================================================
-\begin{columns}[t]
-\separatorcolumn
-\begin{column}{\fullwidth}
-  \scriptsize
-  \textbf{References.}
-  [1]~Lewis et al., Retrieval-augmented generation for knowledge-intensive NLP tasks, NeurIPS 2020.
-  [2]~Tao et al., LLM-R, arXiv:2411.04476, 2024.
-  [3]~Russell-Gilbert et al., RAAD-LLM, arXiv:2503.02800, 2025.
-  [4]~Ojima et al., Automobile failure analysis using Graph RAG, IEEE BigData 2024.
-  [5]~Machado, Cognitive assistant for industrial maintenance based on RAG at STMicroelectronics, UFSC thesis.
-  [6]~Hong et al., Predictive maintenance RAG for power plants with StyleDFS, EMNLP Industry 2024.
-  [7]~Pan et al., RAGLog, IEEE WFPST 2024.
-  [8]~Asai et al., Self-RAG, arXiv:2310.11511, 2023.
-  [9]~Yan et al., Corrective RAG, arXiv:2401.15884, 2024.
-\end{column}
-\separatorcolumn
-\end{columns}
-
 \end{frame}
 \end{document}
