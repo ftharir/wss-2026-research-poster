@@ -1,0 +1,18 @@
+# LaTeX build artefacts
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+tall.*
+# macOS archive metadata
+__MACOSX/
+.DS_Store
+# Source paper (not published here unless explicitly decided)
+RAG_survey.pdf
